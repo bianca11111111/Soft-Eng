@@ -1,9 +1,4 @@
-/*
-  Landing page stylesheet
-  -----------------------
-  This file is now linked by index.html so the landing page can be
-  designed and maintained separately from the global style.css.
-*/
+/*Landing page stylesheet*/
 
 :root {
     --brand-1: #c77f4e;
@@ -14,7 +9,7 @@
     --text-sub: #735746;
 }
 
-/* Base landing shell (safe defaults). */
+/* Base landing shell */
 body.landing {
     overflow-x: hidden;
 }

@@ -3,539 +3,577 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="LOGO.png">
-    <title>CCS Archive - Home</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="landing.css">
+    <meta name="theme-color" content="#f5eee7">
+    <title>CCS Archive — Discover student projects</title>
     <style>
         :root {
-            --brand-1: #c77f4e;
-            --brand-2: #5b341f;
-            --surface: #ffffff;
-            --line: #ebdccf;
-            --text-main: #3d2a1f;
-            --text-sub: #735746;
+            color-scheme: light;
+            --ink: #322319;
+            --muted: #756456;
+            --brown: #563722;
+            --orange: #d7793d;
+            --cream: #f5eee7;
+            --line: #eadfd4;
+            --white: #fff;
+            --shadow: 0 16px 42px rgba(67, 43, 26, .08);
         }
-        body.landing {
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
             margin: 0;
-            min-height: 100vh;
-            background: linear-gradient(165deg, #f7eee7 0%, #f1dfd2 50%, #ecd4c3 100%);
-            color: var(--text-main);
-            overflow-x: hidden;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
         }
-        .landing-wrap {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 22px 20px 48px;
-        }
+        button, input, select, textarea { font: inherit; }
+        a { color: inherit; }
+        .page-wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
         .topbar {
+            min-height: 76px;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            padding: 12px 14px;
-            border: 1px solid rgba(91, 52, 31, 0.14);
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.74);
-            backdrop-filter: blur(3px);
+            gap: 20px;
+            border-bottom: 1px solid rgba(86, 55, 34, .12);
         }
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 11px;
-            font-weight: 700;
-            color: var(--brand-2);
-        }
-        .brand img {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            box-shadow: 0 6px 14px rgba(91, 52, 31, 0.2);
-        }
-        .quick-links {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .quick-links a {
-            color: var(--brand-2);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-            padding: 8px 12px;
-            border-radius: 9px;
-            border: 1px solid rgba(91, 52, 31, 0.2);
-            background: #fff;
-        }
-        .quick-links a:hover {
-            background: #fff6ef;
-        }
+        .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; color: var(--brown); }
+        .brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 12px; }
+        .brand img.college-seal { width: 38px; height: 38px; padding: 2px; border: 1px solid var(--line); border-radius: 50%; background: #fff; }
+        .nav-links { display: flex; align-items: center; gap: 22px; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 650; }
+        .nav-links a:hover { color: var(--orange); }
+        .nav-links .login-link { color: var(--brown); border: 1px solid #d8c5b4; border-radius: 10px; padding: 9px 14px; }
         .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr);
+            align-items: center;
+            gap: 36px;
+            padding: 64px 0 44px;
+        }
+        .eyebrow { color: #a45b2e; font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+        .hero h1 { max-width: 700px; margin: 12px 0 14px; font-size: clamp(2.4rem, 5vw, 4.25rem); letter-spacing: -.055em; line-height: 1.04; }
+        .hero p { max-width: 610px; margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 25px; }
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 17px;
+            border: 0;
+            border-radius: 11px;
+            background: var(--brown);
+            color: white;
+            text-decoration: none;
+            font-weight: 750;
+            cursor: pointer;
+            transition: transform .18s ease, background .18s ease;
+        }
+        .button:hover { background: #724a2e; transform: translateY(-1px); }
+        .button.secondary { background: white; color: var(--brown); border: 1px solid var(--line); }
+        .hero-note {
+            padding: 25px;
+            border: 1px solid rgba(86, 55, 34, .1);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #fff, #f8e9dc);
+            box-shadow: var(--shadow);
+        }
+        .hero-note .note-icon { font-size: 1.7rem; }
+        .hero-note h2 { margin: 13px 0 7px; color: var(--brown); font-size: 1.17rem; }
+        .hero-note p { font-size: .91rem; line-height: 1.6; }
+        .section { padding: 28px 0 38px; }
+        .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 19px; }
+        .section-heading h2 { margin: 5px 0 0; font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.035em; }
+        .section-heading p { max-width: 480px; margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+        .spotlight {
             position: relative;
             overflow: hidden;
-            margin-top: 16px;
+            min-height: 255px;
+            padding: clamp(24px, 5vw, 42px);
+            border-radius: 22px;
+            color: white;
             background:
-                linear-gradient(rgba(74, 49, 36, 0.78), rgba(74, 49, 36, 0.78)),
-                radial-gradient(circle at 25% 20%, rgba(255,255,255,0.12), transparent 40%),
-                linear-gradient(120deg, #7f5c48, #5c3d2d);
-            border-radius: 20px;
-            padding: 44px 36px;
-            box-shadow: 0 20px 44px rgba(44, 28, 20, 0.2);
-            color: #fff;
+                radial-gradient(circle at 85% 20%, rgba(245, 168, 103, .34), transparent 28%),
+                linear-gradient(115deg, #593a28, #815437);
+            box-shadow: 0 18px 40px rgba(61, 38, 23, .16);
         }
-        .hero::after {
-            content: "";
-            position: absolute;
-            right: -12px;
-            bottom: -12px;
-            width: 220px;
-            height: 220px;
-            background: url('LOGO.png') center/contain no-repeat;
-            opacity: 0.09;
-            pointer-events: none;
-        }
-        .hero-kicker {
-            font-size: 0.85rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            opacity: 0.92;
-            margin-bottom: 10px;
-        }
-        .hero h1 {
-            margin: 0 0 8px;
-            font-size: clamp(1.65rem, 2.7vw, 2.3rem);
-            line-height: 1.24;
-        }
-        .hero p {
-            margin: 0;
-            max-width: 760px;
-            color: #f2e8e1;
-            line-height: 1.62;
-        }
-        .hero-cta {
-            margin-top: 22px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .hero-cta a {
-            text-decoration: none;
+        .spotlight::after { content: "✦"; position: absolute; right: 7%; top: 4%; color: rgba(255,255,255,.09); font-size: 12rem; line-height: 1; pointer-events: none; }
+        .spotlight-content { position: relative; z-index: 1; max-width: 680px; }
+        .spotlight-label { color: #ffd2ad; font-size: .77rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        .spotlight h3 { margin: 10px 0 8px; font-size: clamp(1.7rem, 4vw, 2.55rem); letter-spacing: -.035em; }
+        .spotlight p { max-width: 610px; margin: 0; color: #f4e9e0; line-height: 1.6; }
+        .spotlight-meta { margin-top: 17px; color: #f7d8c1; font-size: .9rem; }
+        .spotlight-controls { display: flex; gap: 8px; margin-top: 22px; }
+        .spotlight-controls button {
+            border: 1px solid rgba(255,255,255,.4);
+            border-radius: 9px;
+            background: rgba(255,255,255,.11);
+            color: white;
+            padding: 8px 12px;
             font-weight: 700;
-            border-radius: 11px;
-            padding: 11px 16px;
-            color: #fff;
+            cursor: pointer;
         }
-        .hero-cta .btn-student { background: #ff9a52; }
-        .hero-cta .btn-admin { background: #6b4632; }
-        .features {
-            margin-top: 18px;
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 24px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
-        }
-        .section-panel {
-            margin-top: 16px;
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 24px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
-        }
-        .section-head {
-            margin-bottom: 14px;
-        }
-        .section-head h2 {
-            margin: 0 0 6px;
-            color: var(--brand-2);
-            font-size: 1.25rem;
-        }
-        .section-head p {
-            margin: 0;
-            color: var(--text-sub);
-            font-size: 0.94rem;
-        }
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 12px;
-        }
-        .feature-card {
-            border: 1px solid #efe2d7;
-            border-radius: 12px;
-            background: #fffdfb;
-            padding: 14px;
-        }
-        .feature-card h3 {
-            margin: 0 0 8px;
-            color: #66422c;
-            font-size: 1rem;
-        }
-        .feature-card p {
-            margin: 0;
-            color: #7b5d4b;
-            font-size: 0.9rem;
-            line-height: 1.52;
-        }
-        .split-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 14px;
-        }
-        .mini-card {
-            border: 1px solid #efe2d7;
-            border-radius: 12px;
-            background: #fffdfb;
-            padding: 14px;
-        }
-        .mini-card h3 {
-            margin: 0 0 6px;
-            font-size: 1rem;
-            color: #66422c;
-        }
-        .mini-card p {
-            margin: 0;
-            color: #7b5d4b;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-        .list-check {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            gap: 8px;
-        }
-        .list-check li {
-            border: 1px solid #efe2d7;
-            border-radius: 10px;
-            background: #fffdfb;
-            padding: 10px 12px;
-            color: #715340;
-            font-size: 0.9rem;
-        }
-        .list-check li::before {
-            content: "✓ ";
-            color: #a45d2a;
-            font-weight: 700;
-        }
-        .timeline {
-            display: grid;
-            gap: 10px;
-        }
-        .timeline-step {
-            border: 1px solid #efe2d7;
-            border-radius: 12px;
-            background: #fffdfb;
-            padding: 12px 14px;
-        }
-        .timeline-step strong {
-            display: block;
-            color: #5b341f;
-            margin-bottom: 4px;
-            font-size: 0.9rem;
-        }
-        .timeline-step span {
-            color: #7b5d4b;
-            font-size: 0.88rem;
-            line-height: 1.45;
-        }
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-            gap: 10px;
-        }
-        .metric {
-            background: linear-gradient(145deg, #fff, #fff8f2);
-            border: 1px solid #efdfd1;
-            border-radius: 12px;
-            padding: 12px;
-        }
-        .metric strong {
-            display: block;
-            color: #5b341f;
-            font-size: 1.15rem;
-            margin-bottom: 2px;
-        }
-        .metric span {
-            color: #7b5d4b;
-            font-size: 0.85rem;
-        }
-        .cta-band {
-            margin-top: 16px;
-            border-radius: 16px;
-            padding: 24px;
-            color: #fff;
-            background: linear-gradient(120deg, #6c4732, #4f3425);
-            box-shadow: 0 14px 32px rgba(44, 28, 20, 0.2);
-        }
-        .cta-band h2 {
-            margin: 0 0 8px;
-            font-size: 1.3rem;
-        }
-        .cta-band p {
-            margin: 0 0 14px;
-            color: #efe4db;
-            line-height: 1.5;
-        }
-        .cta-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .cta-actions a {
-            text-decoration: none;
-            color: #fff;
-            border-radius: 10px;
-            padding: 10px 14px;
-            font-weight: 700;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-        }
-        .help {
-            margin-top: 16px;
-            display: block;
-        }
-        .help-card {
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: 16px;
+        .filter-panel, .comments-panel {
             padding: 20px;
-        }
-        .help-card h3 {
-            margin: 0 0 8px;
-            color: var(--brand-2);
-            font-size: 1.05rem;
-        }
-        .help-card p {
-            margin: 0 0 12px;
-            color: var(--text-sub);
-            line-height: 1.55;
-            font-size: 0.92rem;
-        }
-        .help-card a {
-            color: #a45d2a;
-            font-weight: 700;
-            text-decoration: none;
-        }
-        .footer {
-            margin-top: 16px;
-            background: #fff;
             border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 16px 18px;
-            display: grid;
-            gap: 8px;
-            color: var(--text-sub);
-            font-size: 0.9rem;
+            border-radius: 17px;
+            background: var(--white);
+            box-shadow: 0 8px 24px rgba(67, 43, 26, .04);
         }
-        .footer strong { color: #5f3a25; }
-        @media (max-width: 880px) {
-            .hero {
-                padding: 34px 24px;
-            }
-            .split-grid {
-                grid-template-columns: 1fr;
-            }
+        .filter-grid { display: grid; grid-template-columns: 2fr repeat(4, minmax(125px, 1fr)); gap: 11px; }
+        .field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: .78rem; font-weight: 750; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        .field input, .field select, .comment-form input, .comment-form textarea, .comment-tools input, .comment-tools select {
+            width: 100%;
+            min-height: 43px;
+            padding: 10px 11px;
+            border: 1px solid #ded2c7;
+            border-radius: 9px;
+            background: #fff;
+            color: var(--ink);
+            outline: none;
+        }
+        .field input:focus, .field select:focus, .comment-form input:focus, .comment-form textarea:focus, .comment-tools input:focus, .comment-tools select:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(215, 121, 61, .14);
+        }
+        .filter-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+        .result-count, .demo-note { color: var(--muted); font-size: .84rem; }
+        .text-button { padding: 5px 0; border: 0; background: none; color: #9c542b; font-weight: 750; cursor: pointer; }
+        .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-top: 17px; }
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 243px;
+            padding: 19px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 8px 24px rgba(67, 43, 26, .04);
+        }
+        .project-top { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+        .project-tag { display: inline-block; padding: 5px 9px; border-radius: 999px; background: #fbefe5; color: #945328; font-size: .73rem; font-weight: 800; }
+        .project-views { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+        .project-card h3 { margin: 15px 0 7px; font-size: 1.07rem; line-height: 1.35; }
+        .project-card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+        .project-details { margin-top: auto; padding-top: 17px; color: #78695d; font-size: .79rem; }
+        .empty-state { grid-column: 1 / -1; padding: 30px 16px; border: 1px dashed #d8c8b9; border-radius: 14px; color: var(--muted); text-align: center; }
+        .comments-layout { display: grid; grid-template-columns: minmax(230px, .75fr) minmax(0, 1.25fr); gap: 20px; }
+        .comment-form { display: grid; align-content: start; gap: 10px; }
+        .comment-form h3 { margin: 0 0 2px; color: var(--brown); font-size: 1rem; }
+        .comment-form textarea { min-height: 106px; resize: vertical; }
+        .comment-form .button { width: 100%; }
+        .comment-list-wrap { min-width: 0; }
+        .comment-tools { display: grid; grid-template-columns: 1fr 150px; gap: 9px; margin-bottom: 11px; }
+        .comment-list { display: grid; gap: 9px; max-height: 360px; overflow: auto; }
+        .comment-item { padding: 13px 14px; border: 1px solid #efe5dc; border-radius: 12px; background: #fffdfa; }
+        .comment-item header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+        .comment-item strong { color: var(--brown); font-size: .88rem; }
+        .comment-item time { color: #8c7d70; font-size: .75rem; }
+        .comment-item p { margin: 0; color: #67574b; font-size: .87rem; line-height: 1.5; overflow-wrap: anywhere; }
+        .comment-status { min-height: 1.2em; color: #8b4b28; font-size: .83rem; }
+        .footer { margin-top: 28px; padding: 22px 0 30px; border-top: 1px solid rgba(86,55,34,.12); color: var(--muted); font-size: .83rem; }
+        .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        @media (max-width: 850px) {
+            .filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .filter-grid .field:first-child { grid-column: span 3; }
+            .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 620px) {
-            .landing-wrap {
-                padding: 14px 12px 30px;
-            }
-            .topbar {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .quick-links {
-                width: 100%;
-            }
-            .quick-links a {
-                flex: 1 1 auto;
-                text-align: center;
-            }
-            .hero {
-                padding: 24px 16px;
-                border-radius: 14px;
-            }
-            .hero h1 {
-                font-size: 1.45rem;
-            }
-            .hero p {
-                font-size: 0.93rem;
-            }
-            .hero-cta {
-                flex-direction: column;
-            }
-            .hero-cta a {
-                width: 100%;
-                text-align: center;
-            }
-            .features,
-            .section-panel,
-            .help-card,
-            .footer {
-                padding: 14px;
-                border-radius: 12px;
-            }
-            .feature-grid {
-                grid-template-columns: 1fr;
-            }
-            .cta-actions {
-                flex-direction: column;
-            }
-            .cta-actions a {
-                width: 100%;
-                text-align: center;
-            }
+            .page-wrap { width: min(100% - 28px, 1120px); }
+            .topbar { min-height: 66px; }
+            .nav-links { gap: 10px; }
+            .nav-links a:not(.login-link) { display: none; }
+            .hero { grid-template-columns: 1fr; gap: 23px; padding: 42px 0 28px; }
+            .hero-note { padding: 19px; }
+            .section { padding: 22px 0 28px; }
+            .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+            .filter-panel, .comments-panel { padding: 14px; }
+            .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .filter-grid .field:first-child { grid-column: span 2; }
+            .project-grid { grid-template-columns: 1fr; }
+            .project-card { min-height: 210px; }
+            .comments-layout { grid-template-columns: 1fr; }
+            .comment-tools { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
     </style>
 </head>
-<body class="landing">
-    <div class="landing-wrap">
+<body>
+    <div class="page-wrap">
         <header class="topbar">
-            <div class="brand">
-                <img src="LOGO.png" alt="CCS Seal">
-                <span>CCS Archive System</span>
-            </div>
-            <nav class="quick-links" aria-label="Quick Links">
-                <a href="login.html">Login as Student</a>
-                <a href="admin-login.html">Login as Admin</a>
+            <a class="brand" href="#" aria-label="CCS Archive home">
+                <img src="Frontend/LOGO.png" alt="CCS Archive">
+                <img class="college-seal" src="Frontend/gc-logo-ccs.png" alt="Gordon College seal">
+                <span>CCS Archive</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#projects">Explore projects</a>
+                <a href="#comments">Community</a>
+                <a class="login-link" href="Frontend/student_login.html">Sign in</a>
             </nav>
         </header>
 
-        <main class="hero">
-            <div class="hero-kicker">Digital Records Platform</div>
-            <h1>Preserving Records, Empowering Communities</h1>
-            <p>
-                A unified archive system for organizing records, improving document retrieval, and
-                supporting secure, role-based workflows across institutional and community operations.
-            </p>
-            <div class="hero-cta">
-                <a class="btn-student" href="login.html">Login as Student</a>
-                <a class="btn-admin" href="admin-login.html">Login as Admin</a>
-            </div>
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div>
+                    <div class="eyebrow">The CCS student project archive</div>
+                    <h1 id="hero-title">Ideas worth keeping. Projects worth discovering.</h1>
+                    <p>Explore student work from across blocks and sections. Search, sort, and filter the archive to find the people and projects that inspire you.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#projects">Explore the archive</a>
+                        <a class="button secondary" href="Frontend/student_login.html">Student sign in</a>
+                    </div>
+                </div>
+                <aside class="hero-note">
+                    <div class="note-icon" aria-hidden="true">✦</div>
+                    <h2>A home for great work</h2>
+                    <p>Browse projects, celebrate standout work, and share feedback with the CCS community.</p>
+                </aside>
+            </section>
+
+            <section class="section" aria-labelledby="spotlight-heading">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">Community favorites</div>
+                        <h2 id="spotlight-heading">In the spotlight</h2>
+                    </div>
+                    <p>Switch between the most-viewed project and the community's top-rated project.</p>
+                </div>
+                <article class="spotlight" aria-live="polite">
+                    <div class="spotlight-content">
+                        <div class="spotlight-label" id="spotlight-label"></div>
+                        <h3 id="spotlight-title"></h3>
+                        <p id="spotlight-description"></p>
+                        <div class="spotlight-meta" id="spotlight-meta"></div>
+                        <div class="spotlight-controls" aria-label="Featured project controls">
+                            <button type="button" id="spotlight-prev" aria-label="Show previous feature">←</button>
+                            <button type="button" id="spotlight-next" aria-label="Show next feature">→</button>
+                            <button type="button" id="spotlight-toggle">Show best project</button>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="section" id="projects" aria-labelledby="projects-heading">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">Find your next favorite</div>
+                        <h2 id="projects-heading">Explore projects</h2>
+                    </div>
+                    <p>Filter automatically as you type or choose a sort order to browse alphabetically.</p>
+                </div>
+                <div class="filter-panel">
+                    <div class="filter-grid">
+                        <div class="field">
+                            <label for="project-search">Search projects</label>
+                            <input id="project-search" type="search" placeholder="Search title, author, or topic">
+                        </div>
+                        <div class="field">
+                            <label for="project-sort">Alphabetical order</label>
+                            <select id="project-sort">
+                                <option value="az">A to Z</option>
+                                <option value="za">Z to A</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="author-filter">Author</label>
+                            <select id="author-filter"><option value="">All authors</option></select>
+                        </div>
+                        <div class="field">
+                            <label for="block-filter">Block</label>
+                            <select id="block-filter"><option value="">All blocks</option></select>
+                        </div>
+                        <div class="field">
+                            <label for="section-filter">Section</label>
+                            <select id="section-filter"><option value="">All sections</option></select>
+                        </div>
+                    </div>
+                    <div class="filter-bottom">
+                        <span class="result-count" id="result-count" aria-live="polite"></span>
+                        <button class="text-button" type="button" id="clear-filters">Clear filters</button>
+                    </div>
+                </div>
+                <div class="project-grid" id="project-grid" aria-live="polite"></div>
+                <p class="demo-note">Sample projects shown for preview. Connect an archive data source to display submitted projects.</p>
+            </section>
+
+            <section class="section" id="comments" aria-labelledby="comments-heading">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">Share feedback</div>
+                        <h2 id="comments-heading">Community comments</h2>
+                    </div>
+                    <p>Leave a note and filter comments by author, message, or date.</p>
+                </div>
+                <div class="comments-panel">
+                    <div class="comments-layout">
+                        <form class="comment-form" id="comment-form">
+                            <h3>Add a comment</h3>
+                            <label class="field">
+                                <span class="sr-only">Your name</span>
+                                <input id="comment-name" name="name" maxlength="40" placeholder="Your name" required>
+                            </label>
+                            <label class="field">
+                                <span class="sr-only">Your comment</span>
+                                <textarea id="comment-message" name="message" maxlength="500" placeholder="Write a thoughtful comment..." required></textarea>
+                            </label>
+                            <button class="button" type="submit">Post comment</button>
+                            <div class="comment-status" id="comment-status" role="status"></div>
+                        </form>
+                        <div class="comment-list-wrap">
+                            <div class="comment-tools">
+                                <label>
+                                    <span class="sr-only">Filter comments</span>
+                                    <input id="comment-search" type="search" placeholder="Filter comments by name or text">
+                                </label>
+                                <label>
+                                    <span class="sr-only">Comment order</span>
+                                    <select id="comment-sort">
+                                        <option value="newest">Newest first</option>
+                                        <option value="oldest">Oldest first</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="comment-list" id="comment-list" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="demo-note">Comments are saved only in this browser on this device. A shared comment feed requires a backend.</p>
+            </section>
         </main>
 
-        <section class="features">
-            <div class="section-head">
-                <h2>Feature Highlights</h2>
-                <p>Core capabilities of a complete archive website.</p>
-            </div>
-            <div class="feature-grid">
-                <article class="feature-card">
-                    <h3>🔍 Search & Retrieve Records</h3>
-                    <p>Find documents quickly through searchable metadata, tags, and filtering tools.</p>
-                </article>
-                <article class="feature-card">
-                    <h3>📥 Upload & Categorize Documents</h3>
-                    <p>Store reports, forms, and files with structured categories for long-term organization.</p>
-                </article>
-                <article class="feature-card">
-                    <h3>📊 Analytics & Reports</h3>
-                    <p>Track archive usage, document trends, and reporting metrics for better decisions.</p>
-                </article>
-                <article class="feature-card">
-                    <h3>📱 QR Code Access</h3>
-                    <p>Enable quick entry points for community users and mobile-based record navigation.</p>
-                </article>
-                <article class="feature-card">
-                    <h3>🕵️ Secure & Role-Based Access</h3>
-                    <p>Define user roles, protect data access, and support accountability through audit-ready flows.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="section-panel">
-            <div class="section-head">
-                <h2>Archive Workflow Overview</h2>
-                <p>From submission to long-term retention with clear accountability.</p>
-            </div>
-            <div class="split-grid">
-                <div class="timeline">
-                    <div class="timeline-step">
-                        <strong>Step 1 — Intake & Submission</strong>
-                        <span>Documents are submitted through designated user roles with required metadata fields and file validation.</span>
-                    </div>
-                    <div class="timeline-step">
-                        <strong>Step 2 — Classification & Tagging</strong>
-                        <span>Records are categorized by type, department, date, and operational tags for easier indexing and search.</span>
-                    </div>
-                    <div class="timeline-step">
-                        <strong>Step 3 — Review & Decisioning</strong>
-                        <span>Authorized reviewers validate content, set status decisions, and maintain traceable change history.</span>
-                    </div>
-                    <div class="timeline-step">
-                        <strong>Step 4 — Archive & Access</strong>
-                        <span>Approved records are retained securely and remain searchable, downloadable, and auditable.</span>
-                    </div>
-                </div>
-                <ul class="list-check">
-                    <li>Version-aware records lifecycle management</li>
-                    <li>Soft delete and restore safeguards</li>
-                    <li>Batch download and export-ready structure</li>
-                    <li>Role-driven visibility and permission boundaries</li>
-                    <li>Mobile-friendly access for field and office users</li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="section-panel">
-            <div class="section-head">
-                <h2>Analytics, Security, and Compliance</h2>
-                <p>Designed to support institutional governance and data privacy requirements.</p>
-            </div>
-            <div class="split-grid">
-                <div class="mini-card">
-                    <h3>Operational Intelligence</h3>
-                    <p>Usage dashboards and reports can help identify retrieval trends, document volume growth, and review bottlenecks.</p>
-                    <div class="metrics-grid" style="margin-top:10px;">
-                        <div class="metric"><strong>Real-Time</strong><span>Status visibility</span></div>
-                        <div class="metric"><strong>Audit-Ready</strong><span>Tracked access logs</span></div>
-                        <div class="metric"><strong>Structured</strong><span>Metadata indexing</span></div>
-                    </div>
-                </div>
-                <div class="mini-card">
-                    <h3>Security & Policy Controls</h3>
-                    <p>Archive operations are aligned with controlled access, protected storage practices, and privacy-conscious record handling.</p>
-                    <ul class="list-check" style="margin-top:10px;">
-                        <li>Access monitoring with user-level traceability</li>
-                        <li>Retention and data handling policy support</li>
-                        <li>Institutional branding and authenticity markers</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="help" class="help">
-            <article class="help-card">
-                <h3>📖 Tutorials / Help</h3>
-                <p>
-                    New users can follow an onboarding flow that covers login, record upload,
-                    document search, and approval workflows.
-                </p>
-                <a href="#">Open “How to Use the Archive” Guide</a>
-            </article>
-        </section>
-
-        <section class="cta-band">
-            <h2>Build a More Reliable Community Archive</h2>
-            <p>
-                Establish a modern records portal that supports transparent workflows,
-                fast retrieval, and long-term preservation for academic and community operations.
-            </p>
-            <div class="cta-actions">
-                <a href="login.html">Start as Student</a>
-                <a href="admin-login.html">Proceed as Admin</a>
-            </div>
-        </section>
-
         <footer class="footer">
-            <div><strong>Contact:</strong> School IT Team / Records Office</div>
-            <div><strong>Policy:</strong> Privacy & Data Protection Notice</div>
-            <div><strong>Version:</strong> CCS Archive v1.0</div>
+            <div class="footer-inner">
+                <span><strong>CCS Archive</strong> · Student work, shared with the community.</span>
+                <span><a href="Frontend/student_login.html">Student sign in</a> · <a href="Frontend/admin_login.html">Admin sign in</a></span>
+            </div>
         </footer>
     </div>
+    <script src="Frontend/comment-moderation.js"></script>
+    <script>
+        const projects = [
+            { id: "campus-connect", title: "Campus Connect", author: "Alyssa Reyes", block: "Block A", section: "Section 1", category: "Web App", description: "A student hub for finding campus events, clubs, and useful resources.", views: 842, score: 4.9 },
+            { id: "eco-track", title: "EcoTrack", author: "Miguel Santos", block: "Block B", section: "Section 2", category: "Sustainability", description: "A practical way to track everyday habits and encourage a greener campus.", views: 615, score: 4.8 },
+            { id: "heritage-map", title: "Heritage Map", author: "Nicole Cruz", block: "Block A", section: "Section 2", category: "Digital Archive", description: "An interactive map celebrating local places, stories, and community history.", views: 731, score: 4.7 },
+            { id: "study-buddy", title: "Study Buddy", author: "Jared Lim", block: "Block C", section: "Section 1", category: "Education", description: "A simple study planner that helps classmates organize goals and deadlines.", views: 529, score: 5.0 },
+            { id: "wellness-corner", title: "Wellness Corner", author: "Bea Mendoza", block: "Block B", section: "Section 3", category: "Community", description: "A welcoming collection of student wellness resources and support contacts.", views: 488, score: 4.6 },
+            { id: "library-lens", title: "Library Lens", author: "Paolo Garcia", block: "Block C", section: "Section 2", category: "Web App", description: "A searchable guide to library spaces, collections, and study resources.", views: 676, score: 4.8 }
+        ];
+        const seededComments = [
+            { name: "Sam D.", message: "Campus Connect has such a thoughtful, easy-to-use layout.", createdAt: "2026-03-16T10:15:00.000Z" },
+            { name: "Mika L.", message: "Love the local stories in Heritage Map. Great work!", createdAt: "2026-03-14T08:30:00.000Z" },
+            { name: "Chris R.", message: "EcoTrack gave me a few ideas I can try this week.", createdAt: "2026-03-11T12:05:00.000Z" }
+        ];
+        const commentsStorageKey = "ccs-archive-comments-v1";
+        const projectSearch = document.getElementById("project-search");
+        const projectSort = document.getElementById("project-sort");
+        const authorFilter = document.getElementById("author-filter");
+        const blockFilter = document.getElementById("block-filter");
+        const sectionFilter = document.getElementById("section-filter");
+        const projectGrid = document.getElementById("project-grid");
+        const commentSearch = document.getElementById("comment-search");
+        const commentSort = document.getElementById("comment-sort");
+        const commentList = document.getElementById("comment-list");
+        let spotlightIndex = 0;
+
+        function fillFilter(select, values, label) {
+            values.sort((a, b) => a.localeCompare(b)).forEach((value) => {
+                const option = document.createElement("option");
+                option.value = value;
+                option.textContent = value;
+                select.append(option);
+            });
+            select.setAttribute("aria-label", label);
+        }
+        fillFilter(authorFilter, [...new Set(projects.map((project) => project.author))], "Filter by author");
+        fillFilter(blockFilter, [...new Set(projects.map((project) => project.block))], "Filter by block");
+        fillFilter(sectionFilter, [...new Set(projects.map((project) => project.section))], "Filter by section");
+
+        function renderProjects() {
+            const query = projectSearch.value.trim().toLocaleLowerCase();
+            const direction = projectSort.value === "az" ? 1 : -1;
+            const filtered = projects.filter((project) => {
+                const searchable = `${project.title} ${project.author} ${project.category} ${project.description}`.toLocaleLowerCase();
+                return searchable.includes(query)
+                    && (!authorFilter.value || project.author === authorFilter.value)
+                    && (!blockFilter.value || project.block === blockFilter.value)
+                    && (!sectionFilter.value || project.section === sectionFilter.value);
+            }).sort((a, b) => direction * a.title.localeCompare(b.title));
+
+            document.getElementById("result-count").textContent = `${filtered.length} ${filtered.length === 1 ? "project" : "projects"} found`;
+            projectGrid.replaceChildren();
+            if (!filtered.length) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+                empty.textContent = "No projects match these filters. Try changing your search or clearing the filters.";
+                projectGrid.append(empty);
+                return;
+            }
+            filtered.forEach((project) => {
+                const card = document.createElement("article");
+                card.className = "project-card";
+                const top = document.createElement("div");
+                top.className = "project-top";
+                const tag = document.createElement("span");
+                tag.className = "project-tag";
+                tag.textContent = project.category;
+                const views = document.createElement("span");
+                views.className = "project-views";
+                views.textContent = `${project.views.toLocaleString()} views`;
+                top.append(tag, views);
+                const title = document.createElement("h3");
+                title.textContent = project.title;
+                const description = document.createElement("p");
+                description.textContent = project.description;
+                const details = document.createElement("div");
+                details.className = "project-details";
+                details.textContent = `${project.author} · ${project.block} · ${project.section}`;
+                card.append(top, title, description, details);
+                projectGrid.append(card);
+            });
+        }
+
+        function renderSpotlight() {
+            const features = [
+                { label: "Most viewed", project: projects.reduce((best, project) => project.views > best.views ? project : best) },
+                { label: "Best project", project: projects.reduce((best, project) => project.score > best.score ? project : best) }
+            ];
+            spotlightIndex = (spotlightIndex + features.length) % features.length;
+            const feature = features[spotlightIndex];
+            document.getElementById("spotlight-label").textContent = feature.label;
+            document.getElementById("spotlight-title").textContent = feature.project.title;
+            document.getElementById("spotlight-description").textContent = feature.project.description;
+            document.getElementById("spotlight-meta").textContent =
+                `${feature.project.author} · ${feature.project.views.toLocaleString()} views · ★ ${feature.project.score.toFixed(1)}`;
+            document.getElementById("spotlight-toggle").textContent =
+                spotlightIndex === 0 ? "Show best project" : "Show most viewed";
+        }
+
+        function loadComments() {
+            const stored = localStorage.getItem(commentsStorageKey);
+            if (stored === null) return [...seededComments];
+            try {
+                const parsed = JSON.parse(stored);
+                if (!Array.isArray(parsed) || !parsed.every((item) =>
+                    item && typeof item.name === "string" && typeof item.message === "string"
+                    && typeof item.createdAt === "string" && !Number.isNaN(Date.parse(item.createdAt)))) {
+                    throw new Error("Saved comments have an invalid format.");
+                }
+                return parsed;
+            } catch (error) {
+                console.error("Could not load saved comments.", error);
+                return [...seededComments];
+            }
+        }
+        let comments = loadComments().filter((comment) =>
+            CCSCommentModeration.isAllowed(comment.message)
+        );
+
+        function renderComments() {
+            const query = commentSearch.value.trim().toLocaleLowerCase();
+            const direction = commentSort.value === "newest" ? -1 : 1;
+            const filtered = comments.filter((comment) =>
+                CCSCommentModeration.isAllowed(comment.message)
+                && `${comment.name} ${comment.message}`.toLocaleLowerCase().includes(query)
+            ).sort((a, b) => direction * (Date.parse(a.createdAt) - Date.parse(b.createdAt)));
+            commentList.replaceChildren();
+            if (!filtered.length) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+                empty.textContent = comments.length ? "No comments match your filter." : "No comments yet. Be the first to share feedback.";
+                commentList.append(empty);
+                return;
+            }
+            filtered.forEach((comment) => {
+                const item = document.createElement("article");
+                item.className = "comment-item";
+                const header = document.createElement("header");
+                const author = document.createElement("strong");
+                author.textContent = comment.name;
+                const time = document.createElement("time");
+                const date = new Date(comment.createdAt);
+                time.dateTime = date.toISOString();
+                time.textContent = date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+                const message = document.createElement("p");
+                message.textContent = comment.message;
+                header.append(author, time);
+                item.append(header, message);
+                commentList.append(item);
+            });
+        }
+
+        [projectSearch, projectSort, authorFilter, blockFilter, sectionFilter].forEach((control) => {
+            control.addEventListener("input", renderProjects);
+            control.addEventListener("change", renderProjects);
+        });
+        document.getElementById("clear-filters").addEventListener("click", () => {
+            projectSearch.value = "";
+            projectSort.value = "az";
+            authorFilter.value = "";
+            blockFilter.value = "";
+            sectionFilter.value = "";
+            renderProjects();
+            projectSearch.focus();
+        });
+        document.getElementById("spotlight-prev").addEventListener("click", () => {
+            spotlightIndex -= 1;
+            renderSpotlight();
+        });
+        document.getElementById("spotlight-next").addEventListener("click", () => {
+            spotlightIndex += 1;
+            renderSpotlight();
+        });
+        document.getElementById("spotlight-toggle").addEventListener("click", () => {
+            spotlightIndex += 1;
+            renderSpotlight();
+        });
+        [commentSearch, commentSort].forEach((control) => {
+            control.addEventListener("input", renderComments);
+            control.addEventListener("change", renderComments);
+        });
+        document.getElementById("comment-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const nameInput = document.getElementById("comment-name");
+            const messageInput = document.getElementById("comment-message");
+            const name = nameInput.value.trim();
+            const message = messageInput.value.trim();
+            if (!name || !message) return;
+            const commentStatus = document.getElementById("comment-status");
+            if (CCSCommentModeration.containsBlockedLanguage(message)) {
+                commentStatus.textContent = "Please remove profanity from your comment before posting.";
+                messageInput.focus();
+                return;
+            }
+            comments.unshift({ name, message, createdAt: new Date().toISOString() });
+            try {
+                localStorage.setItem(commentsStorageKey, JSON.stringify(comments));
+            } catch (error) {
+                comments.shift();
+                console.error("Could not save your comment.", error);
+                commentStatus.textContent = "Your comment could not be saved in this browser.";
+                return;
+            }
+            event.currentTarget.reset();
+            commentStatus.textContent = "Comment posted.";
+            renderComments();
+        });
+
+        renderProjects();
+        renderSpotlight();
+        renderComments();
+    </script>
 </body>
 </html>

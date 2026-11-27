@@ -3,35 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="LOGO.png">
-    <title>CCS Archive - Admin Login</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#f5eee7">
+    <title>CCS Archive — Admin Login</title>
+    <link rel="stylesheet" href="admin-portal.css">
 </head>
 <body>
-<div class="login-container">
-    <div class="login-card">
-        <div class="logo-box">
-            <img src="LOGO.png" alt="CCS Logo">
-            <h1>CCS ARCHIVE</h1>
+    <main class="login-screen">
+        <section class="login-card" aria-labelledby="admin-login-title">
+            <div class="login-brand">
+                <div class="login-brand-logos">
+                    <img src="LOGO.png" alt="CCS Archive logo">
+                    <img class="college-seal" src="gc-logo-ccs.png" alt="Gordon College seal">
+                </div>
+                <div class="eyebrow">CCS Archive</div>
+                <h1 id="admin-login-title">Admin portal</h1>
+                <p>Sign in to manage project submissions and student feedback.</p>
+            </div>
+            <form class="login-form" id="admin-login-form">
+                <div class="field">
+                    <label for="admin-id">Email address or Admin ID</label>
+                    <input id="admin-id" name="username" type="text" autocomplete="username" placeholder="Enter your admin ID" required>
+                </div>
+                <div class="field">
+                    <label for="admin-password">Password</label>
+                    <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                </div>
+                <button class="button" type="submit">Log in</button>
+                <p class="login-message" id="login-message" role="status"></p>
+            </form>
+            <p class="login-foot"><a href="student_login.html">Return to student sign in</a></p>
+            <p class="login-foot">Demo sign-in only. Credentials are not verified by a server.</p>
+            <p class="login-foot"><button class="terms-link" type="button" id="open-terms">Read-only terms and conditions</button></p>
+        </section>
+    </main>
+    <dialog class="terms-dialog" id="terms-dialog" aria-labelledby="terms-title">
+        <div class="terms-content">
+            <h2 id="terms-title">Terms and conditions</h2>
+            <p class="terms-updated">CCS Archive administrator access</p>
+            <div class="terms-scroll">
+                <h3>Authorized access</h3>
+                <p>Use administrator access only for authorized archive duties. Protect your account credentials and do not share access with unauthorized users.</p>
+                <h3>Handling archive records</h3>
+                <p>Access, review, and manage student submissions only for legitimate academic and administrative purposes. Keep student records confidential and do not disclose personal or project information outside approved channels.</p>
+                <h3>Fair and respectful moderation</h3>
+                <p>Apply archive rules consistently. Comments must not contain profanity, harassment, threats, discriminatory language, private information, or spam. Use moderation tools only within your assigned responsibilities.</p>
+                <h3>Data and service limitations</h3>
+                <p>Handle uploaded files and archive records according to institutional privacy and retention policies. Maintain appropriate backups and report suspected exposure, loss, or misuse through the institution’s normal process.</p>
+                <h3>Accountability</h3>
+                <p>Administrator actions may affect access to student work and feedback. Review information carefully before taking action. These terms supplement, and do not replace, applicable college policies.</p>
+            </div>
+            <div class="terms-actions">
+                <button class="button" type="button" id="close-terms">Close</button>
+            </div>
         </div>
-
-        <div class="input-field">
-            <label>Email Address/Admin ID</label>
-            <input type="text" placeholder="Username" autocomplete="username">
-        </div>
-
-        <div class="input-field">
-            <label>Enter your password</label>
-            <input type="password" placeholder="Password" autocomplete="current-password">
-        </div>
-
-        <button class="login-btn">Log in</button>
-        <p style="margin:8px 0 0;font-size:.85rem;color:#6b4f2a;">Use your administrator credentials.</p>
-        <a href="#" class="forgot-link">Forgot Password?</a>
-    </div>
-</div>
-
-<script src="SE.js"></script>
+    </dialog>
+    <script>
+        document.getElementById("admin-login-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const username = document.getElementById("admin-id").value.trim();
+            const password = document.getElementById("admin-password").value;
+            if (!username || !password) {
+                document.getElementById("login-message").textContent = "Enter your admin ID and password to continue.";
+                return;
+            }
+            window.location.href = "admin.html";
+        });
+        const termsDialog = document.getElementById("terms-dialog");
+        document.getElementById("open-terms").addEventListener("click", () => termsDialog.showModal());
+        document.getElementById("close-terms").addEventListener("click", () => termsDialog.close());
+    </script>
 </body>
 </html>
-
